@@ -1,130 +1,136 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>frozenOS NEXT 20.12.26 LTS</title>
-  <script src="https://tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid #1e293b; background: #090d16ee; position: sticky; top: 0; padding: 16px 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    .logo span { color: #38bdf8; }
+    .links a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+    .links a:hover { color: #fff; }
+    .hero { text-align: center; padding: 70px 0 50px; }
+    .badge { display: inline-block; background: #0c4a6e; color: #7dd3fc; padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; }
+    h1 span { color: #38bdf8; }
+    .sub { max-width: 660px; margin: 0 auto 32px; color: #94a3b8; font-size: 1.1rem; }
+    .btn { display: inline-block; background: #38bdf8; color: #090d16; padding: 14px 28px; border-radius: 10px; font-weight: 700; text-decoration: none; margin: 6px; }
+    .btn:hover { background: #7dd3fc; }
+    .btn-sec { background: #1e293b; color: #f1f5f9; }
+    .btn-sec:hover { background: #334155; }
+    h2 { font-size: 1.7rem; margin: 50px 0 10px; }
+    .desc { color: #94a3b8; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: #1e1b4b; color: #a5b4fc; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; }
+    .card p { color: #94a3b8; font-size: 0.95rem; }
+    code { color: #38bdf8; background: #090d16; padding: 2px 5px; border-radius: 4px; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
+    td { padding: 14px 18px; border-bottom: 1px solid #1e293b; font-size: 0.95rem; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: #94a3b8; width: 38%; }
+    .dl-box { background: #111827; border: 1px solid #0284c7; border-radius: 18px; padding: 36px 24px; text-align: center; margin: 50px 0; }
+    .md5 { background: #090d16; border: 1px solid #1e293b; padding: 12px 16px; border-radius: 10px; max-width: 540px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: monospace; font-size: 0.85rem; color: #38bdf8; }
+    button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #334155; }
+    footer { border-top: 1px solid #1e293b; text-align: center; padding: 28px 0; color: #64748b; font-size: 0.9rem; }
+    @media (max-width: 600px) { .links { display: none; } }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30">
+<body>
 
-  <nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-      <div class="text-xl font-extrabold tracking-tight">❄️ frozenOS <span class="text-sky-400">NEXT</span></div>
-      <div class="hidden gap-6 text-sm text-slate-400 sm:flex">
-        <a href="#de" class="hover:text-white">Окружения</a>
-        <a href="#features" class="hover:text-white">Состав</a>
-        <a href="#specs" class="hover:text-white">Характеристики</a>
-        <a href="#download" class="text-sky-400 font-medium hover:text-sky-300">Скачать</a>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">❄️ frozenOS <span>NEXT</span></div>
+      <div class="links">
+        <a href="#de">Окружения</a>
+        <a href="#soft">Состав</a>
+        <a href="#specs">Характеристики</a>
+        <a href="#dl">Скачать</a>
       </div>
-    </div>
-  </nav>
-
-  <header class="mx-auto max-w-5xl px-6 py-20 text-center">
-    <span class="inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold text-sky-400 mb-6">
-      Релиз 20.12.26 LTS • База Ubuntu 26.04 (amd64)
-    </span>
-    <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl mb-6">
-      Четыре окружения.<br><span class="text-sky-400">Готовность к работе офлайн.</span>
-    </h1>
-    <p class="mx-auto max-w-2xl text-lg text-slate-400 mb-10">
-      Кастомная сборка на базе Ubuntu 26.04 с предустановленными GNOME, KDE Plasma, Hyprland и Niri + DankMaterialShell, открытыми драйверами NVIDIA/AMD и набором утилит из коробки.
-    </p>
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="#download" class="rounded-xl bg-sky-500 px-7 py-3.5 font-semibold text-slate-950 hover:bg-sky-400 transition">Скачать ISO (6.87 GiB)</a>
-      <a href="#de" class="rounded-xl border border-slate-800 bg-slate-900 px-7 py-3.5 font-semibold hover:bg-slate-800 transition">Обзор системы</a>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-6 space-y-24 pb-24">
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Релиз 20.12.26 LTS • База Ubuntu 26.04 (amd64)</div>
+      <h1>Четыре окружения.<br><span>Готовность к работе офлайн.</span></h1>
+      <p class="sub">Кастомная сборка Linux на базе Ubuntu 26.04 с предустановленными GNOME, KDE Plasma, Hyprland и Niri + DankMaterialShell, открытыми драйверами NVIDIA/AMD и утилитами из коробки.</p>
+      <a href="#dl" class="btn">⬇️ Скачать ISO (6.87 GiB)</a>
+      <a href="#de" class="btn btn-sec">Обзор системы</a>
+    </div>
 
-    <div id="de">
-      <h2 class="text-2xl font-bold mb-2">Выбор окружения на экране входа</h2>
-      <p class="text-slate-400 mb-8">Переключайтесь между классикой и тайлингом через шестерёнку в GDM/SDDM.</p>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-lg">GNOME</h3>
-            <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-300">Wayland</span>
-          </div>
-          <p class="text-sm text-slate-400">Базовая среда Ubuntu с менеджером расширений (Extension Manager) и GNOME Tweaks.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-lg">KDE Plasma</h3>
-            <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-300">Desktop</span>
-          </div>
-          <p class="text-sm text-slate-400">Привычный рабочий стол с файловым менеджером Dolphin, Konsole и гибкой настройкой.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-lg">Hyprland</h3>
-            <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-300">Tiling</span>
-          </div>
-          <p class="text-sm text-slate-400">Динамический тайлинговый Wayland-композитор с плавными анимациями и XWayland.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-lg">Niri + DMS</h3>
-            <span class="rounded bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-300">Scrollable</span>
-          </div>
-          <p class="text-sm text-slate-400">Скроллируемый тайлинговый композитор Niri в связке с оболочкой DankMaterialShell.</p>
-        </div>
+    <h2 id="de">Выбор окружения на экране входа</h2>
+    <p class="desc">Переключайтесь между классическими рабочими столами и тайлинговыми Wayland-композиторами через шестерёнку в GDM/SDDM.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>GNOME <span class="tag">Wayland</span></h3>
+        <p>Базовая среда Ubuntu с предустановленным менеджером расширений (Extension Manager) и GNOME Tweaks.</p>
+      </div>
+      <div class="card">
+        <h3>KDE Plasma <span class="tag">Desktop</span></h3>
+        <p>Гибкий рабочий стол с файловым менеджером Dolphin, терминалом Konsole и полной кастомизацией.</p>
+      </div>
+      <div class="card">
+        <h3>Hyprland <span class="tag">Tiling</span></h3>
+        <p>Динамический тайлинговый Wayland-композитор с плавными анимациями, XWayland и порталами.</p>
+      </div>
+      <div class="card">
+        <h3>Niri + DMS <span class="tag">Scrollable</span></h3>
+        <p>Скроллируемый тайлинговый композитор Niri в связке с современной оболочкой DankMaterialShell.</p>
       </div>
     </div>
 
-    <div id="features">
-      <h2 class="text-2xl font-bold mb-2">Что вшито в сборку</h2>
-      <p class="text-slate-400 mb-8">Драйверы и базовые программы работают сразу после установки без интернета.</p>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <h3 class="font-bold text-lg mb-2">🎮 Драйверы и железо</h3>
-          <p class="text-sm text-slate-400">Открытые модули ядра NVIDIA (620-open) с параметрами <code class="text-sky-400">modeset=1</code> и <code class="text-sky-400">fbdev=1</code>, микрокод AMD, стек Mesa/Vulkan и <code class="text-sky-400">open-vm-tools</code> для VMware.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <h3 class="font-bold text-lg mb-2">🌐 Браузер без Snap</h3>
-          <p class="text-sm text-slate-400">Из образа полностью вырезаны LibreOffice и Snap-версия Firefox. Вместо них установлен нативный <code class="text-sky-400">.deb</code>-пакет Chromium.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <h3 class="font-bold text-lg mb-2">🛠️ Системные утилиты</h3>
-          <p class="text-sm text-slate-400">Монитор <code class="text-sky-400">btop</code>, <code class="text-sky-400">fastfetch</code>, анализатор диска <code class="text-sky-400">ncdu</code>, разметка <code class="text-sky-400">GParted</code>, бэкапы <code class="text-sky-400">Timeshift</code> и установщик <code class="text-sky-400">GDebi</code>.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <h3 class="font-bold text-lg mb-2">📦 Архивы, звук и форматы</h3>
-          <p class="text-sm text-slate-400">Полная поддержка 7z/RAR/ZIP, дисков NTFS/exFAT, звук PipeWire + WirePlumber, Bluetooth, а также поддержка Flatpak и AppImage.</p>
-        </div>
+    <h2 id="soft">Что вшито в сборку</h2>
+    <p class="desc">Драйверы и базовые программы работают сразу после установки без подключения к сети.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🎮 Драйверы и оборудование</h3>
+        <p>Открытые модули ядра NVIDIA (620-open) с параметрами <code>modeset=1</code> и <code>fbdev=1</code>, микрокод AMD, стек Mesa/Vulkan для Radeon и <code>open-vm-tools</code> для VMware.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Браузер без Snap</h3>
+        <p>Из образа полностью вырезаны LibreOffice и Snap-пакет Firefox. Вместо них установлен нативный <code>.deb</code>-пакет Chromium.</p>
+      </div>
+      <div class="card">
+        <h3>🛠️ Системные утилиты</h3>
+        <p>Монитор <code>btop</code>, вывод инфо <code>fastfetch</code>, анализатор диска <code>ncdu</code>, разметка <code>GParted</code>, бэкапы <code>Timeshift</code> и установщик <code>GDebi</code>.</p>
+      </div>
+      <div class="card">
+        <h3>📦 Архивы, звук и форматы</h3>
+        <p>Поддержка 7z, RAR, ZIP и дисков NTFS/exFAT, звук PipeWire + WirePlumber, Bluetooth, а также поддержка Flatpak и AppImage.</p>
       </div>
     </div>
 
-    <div id="specs">
-      <h2 class="text-2xl font-bold mb-6">Характеристики и установка</h2>
-      <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 divide-y divide-slate-800 text-sm">
-        <div class="flex justify-between p-4"><span class="text-slate-400">Релиз и кодовое имя</span><span class="font-medium">frozenOS NEXT 20.12.26 LTS ("Custom Resolute Raccoon")</span></div>
-        <div class="flex justify-between p-4"><span class="text-slate-400">База и ядро Linux</span><span class="font-medium">Ubuntu 26.04 LTS • Kernel 7.0.0-48-generic</span></div>
-        <div class="flex justify-between p-4"><span class="text-slate-400">Размер и сжатие</span><span class="font-medium">6.87 GiB (7 371 497 472 байт) • SquashFS gzip</span></div>
-        <div class="flex justify-between p-4"><span class="text-slate-400">Рекомендации для ВМ</span><span class="font-medium">От 4–6 ГБ ОЗУ, диск от 25 ГБ, включить 3D-ускорение</span></div>
+    <h2 id="specs">Характеристики и установка</h2>
+    <p class="desc">Запишите образ на флешку от 8 ГБ через Ventoy, Rufus или BalenaEtcher. Для VMware включите 3D-ускорение графики.</p>
+    <table>
+      <tr><td>Релиз и кодовое имя</td><td><strong>frozenOS NEXT 20.12.26 LTS</strong> ("Custom Resolute Raccoon")</td></tr>
+      <tr><td>База и ядро Linux</td><td>Ubuntu 26.04 LTS • Kernel <code>7.0.0-48-generic</code></td></tr>
+      <tr><td>Размер и сжатие</td><td>6.87 GiB (7 371 497 472 байт) • SquashFS <code>gzip</code></td></tr>
+      <tr><td>Рекомендации для ПК / ВМ</td><td>От 4–6 ГБ ОЗУ, диск от 25 ГБ, GPU с OpenGL 3.3 / Vulkan</td></tr>
+    </table>
+
+    <div id="dl" class="dl-box">
+      <h2 style="margin-top: 0;">Скачать frozenOS NEXT 20.12.26 LTS</h2>
+      <p class="desc">Перед записью на флешку рекомендуется сверить контрольную сумму MD5.</p>
+      <a href="https://sourceforge.net" target="_blank" class="btn">⬇️ Скачать ISO-образ (6.87 GiB)</a>
+      <div class="md5">
+        <span>MD5: <strong id="h">6ed978e1d36b0e4a1a22da7fb0a048c1</strong></span>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('h').innerText);this.innerText='Готово!'">Копировать MD5</button>
       </div>
     </div>
+  </div>
 
-    <div id="download" class="rounded-3xl border border-sky-500/30 bg-gradient-to-b from-slate-900 to-slate-950 p-8 sm:p-12 text-center">
-      <h2 class="text-3xl font-bold mb-3">Скачать frozenOS NEXT 20.12.26 LTS</h2>
-      <p class="text-slate-400 mb-8 max-w-xl mx-auto">Запишите образ на флешку (от 8 ГБ) через Ventoy, Rufus или BalenaEtcher. Перед записью проверьте контрольную сумму MD5.</p>
-      
-      <a href="https://sourceforge.net" target="_blank" class="inline-block rounded-xl bg-sky-500 px-8 py-4 text-lg font-bold text-slate-950 hover:bg-sky-400 transition shadow-lg shadow-sky-500/20">
-        ⬇️ Скачать ISO-образ (6.87 GiB)
-      </a>
-
-      <div class="mt-8 mx-auto max-w-xl flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 font-mono text-xs text-sky-400">
-        <span>MD5: <strong id="md5">6ed978e1d36b0e4a1a22da7fb0a048c1</strong></span>
-        <button onclick="navigator.clipboard.writeText(document.getElementById('md5').innerText); this.innerText='Скопировано!';" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-slate-200 hover:bg-slate-700">
-          Копировать
-        </button>
-      </div>
-    </div>
-
-  </main>
-
-  <footer class="border-t border-slate-900 py-8 text-center text-sm text-slate-500">
+  <footer>
     frozenOS NEXT • Кастомный дистрибутив на базе Ubuntu 26.04 LTS
   </footer>
 
