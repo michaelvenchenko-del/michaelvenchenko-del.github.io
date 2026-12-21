@@ -104,6 +104,11 @@
     .shot-box img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
     .shot-cap { padding: 12px; font-size: 0.9rem; color: #94a3b8; background: #111827; border-top: 1px solid #1e293b; }
     .cmd-box { background: #090d16; border: 1px solid #1e293b; padding: 12px 16px; border-radius: 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: monospace; font-size: 0.85rem; color: #38bdf8; }
+        .shot-box img { cursor: zoom-in; transition: transform 0.25s ease; }
+    .shot-box img:hover { transform: scale(1.01); }
+    .lightbox { position: fixed; inset: 0; background: rgba(2, 3, 8, 0.92); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); }
 </style>
 </head>
 <body>
@@ -199,11 +204,14 @@
       <button class="tab-btn" onclick="setShot(2, this)">Hyprland</button>
       <button class="tab-btn" onclick="setShot(3, this)">Niri + DMS</button>
     </div>
-    <div class="shot-box">
-      <img id="shot-img" src="screenshots/gnome.png" alt="Скриншот окружения" onerror="this.src='https://placehold.co'">
+        <div class="shot-box">
+      <img id="shot-img" src="screenshots/gnome.png" alt="Скриншот окружения" onclick="openLb(this.src)" onerror="this.style.display='none'">
       <div id="shot-cap" class="shot-cap">GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks</div>
     </div>
-
+    
+    <div id="lb" class="lightbox" onclick="this.classList.remove('open')">
+      <img id="lb-img" src="" alt="Полный размер">
+    </div>
     <h2 id="post">Пост-установка (при наличии сети)</h2>
     <p class="desc">Если подключили интернет, выполните одну команду в терминале для быстрой установки игр и софта (Steam, Discord, OBS, кодеки):</p>
     <div class="card">
