@@ -273,6 +273,18 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
     }, { threshold: 0.1 });
     els.forEach(el => { el.classList.add('fade'); io.observe(el); });
+          const shots = [
+      { img: "screenshots/gnome.png", cap: "GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks" },
+      { img: "screenshots/kde.png", cap: "KDE Plasma — классический интерфейс с Dolphin, Konsole и гибкой настройкой" },
+      { img: "screenshots/hyprland.png", cap: "Hyprland — динамический тайлинг с анимациями, fastfetch и btop" },
+      { img: "screenshots/niri.png", cap: "Niri + DankMaterialShell — скроллируемый тайлинг и современная панель" }
+    ];
+    function setShot(idx, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('shot-img').src = shots[idx].img;
+      document.getElementById('shot-cap').innerText = shots[idx].cap;
+    }
     </script>
 </body>
 </html>
