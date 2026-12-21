@@ -359,5 +359,32 @@
       }
     }
     </script>
+    <script>
+    const scrollEls = document.querySelectorAll('.hero, .card, .dl-card, table, .quiz-box, .shot-box');
+    scrollEls.forEach((el, i) => {
+      el.classList.add('fade');
+      el.style.transitionDelay = (i % 3) * 0.08 + 's';
+    });
+
+    const reveal = (el) => {
+      el.classList.add('show');
+      setTimeout(() => { el.style.transitionDelay = '0s'; }, 700);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      scrollEls.forEach(el => io.observe(el));
+    } else {
+      scrollEls.forEach(reveal);
+    }
+  </script>
 </body>
 </html>
