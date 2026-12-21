@@ -485,8 +485,42 @@
     if (curLang === 'en') applyLang('en');
   </script>
   <script>
-    function runTerm(e) {
-      if (e.key === 'Enter') execCmd(e.target.value);
-    }
+      (function() {
+        const out = document.getElementById('term-out');
+        const inputRow = out ? out.querySelector('.term-input-row') : null;
+        const inp = document.getElementById('term-in');
+        const db = {
+          help: "Команды:\n  fastfetch — инфо о системе\n  uname -a  — версия ядра\n  gpu       — драйверы NVIDIA / AMD\n  de        — список окружений\n  clear     — очистить экран",
+          fastfetch: "OS: frozenOS NEXT 20.12.26 LTS (Ubuntu / Silverblue)\nKernel: 7.0.0-48-generic x86_64\nDE/WM: GNOME | KDE Plasma | Hyprland | Niri + DMS\nGPU: NVIDIA 620-open / AMD Mesa Vulkan\nBrowser: Chromium (.deb, No Snap)",
+          "uname -a": "Linux frozenos-next 7.0.0-48-generic #48-Ubuntu SMP x86_64 GNU/Linux",
+          gpu: "[OK] nvidia-drm.modeset=1 nvidia-drm.fbdev=1\n[OK] NVIDIA 620-open & AMD Mesa Vulkan active",
+          de: "* gnome-wayland.desktop\n* plasma.desktop\n* hyprland.desktop\n* niri.desktop (DankMaterialShell)"
+        };
+
+        window.execCmd = function(raw) {
+          if (!out || !inputRow) return;
+          const c = String(raw || '').trim().toLowerCase();
+          if (!c) return;
+          if (c === 'clear') {
+            out.querySelectorAll('.term-line').forEach(el => el.remove());
+            if (inp) inp.value = '';
+            return;
+          }
+          const eLine = document.createElement('div');
+          eLine.className = 'term-line';
+          eLine.innerHTML = '<span class="prompt">user@frozenos:~$</span> ' + raw;
+          out.insertBefore(eLine, inputRow);
+
+          const rLine = document.createElement('div');
+          rLine.className = 'term-line';
+          rLine.style.color = db[c] ? '#94a3b8' : '#f87171';
+          rLine.innerText = db[c] || ("zsh: command not found: " + raw + ". Введите 'help'");
+          out.insertBefore(rLine, inputRow);
+
+          if (inp) inp.value = '';
+          out.scrollTop = out.scrollHeight;
+        };
+      })();
+    </script>
 </body>
 </html>
