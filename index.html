@@ -38,6 +38,8 @@
     tr:last-child td { border-bottom: none; }
     td:first-child { color: #94a3b8; width: 38%; }
     .dl-box { background: #111827; border: 1px solid #0284c7; border-radius: 18px; padding: 36px 24px; text-align: center; margin: 50px 0; }
+    .mirror { display: block; margin-top: 12px; font-size: 0.85rem; color: #94a3b8; }
+    .mirror a { color: #38bdf8; text-decoration: underline; }
     .md5 { background: #090d16; border: 1px solid #1e293b; padding: 12px 16px; border-radius: 10px; max-width: 540px; margin: 20px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: monospace; font-size: 0.85rem; color: #38bdf8; }
     button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
     button:hover { background: #334155; }
@@ -122,7 +124,8 @@
     <div id="dl" class="dl-box">
       <h2 style="margin-top: 0;">Скачать frozenOS NEXT 20.12.26 LTS</h2>
       <p class="desc">Перед записью на флешку рекомендуется сверить контрольную сумму MD5.</p>
-      <a href="https://sourceforge.net" target="_blank" class="btn">⬇️ Скачать ISO-образ (6.87 GiB)</a>
+      <a href="https://google.com" class="btn">⬇️ Скачать ISO-образ (6.87 GiB)</a>
+      <span class="mirror">Если прямая загрузка не началась, <a href="https://drive.google.com/file/d/17e3tR4LE5vDyPuFS9jBCU8ZKo8Ve66Iq/view?usp=drive_link" target="_blank">открыть страницу файла на Google Диске</a></span>
       <div class="md5">
         <span>MD5: <strong id="h">6ed978e1d36b0e4a1a22da7fb0a048c1</strong></span>
         <button onclick="navigator.clipboard.writeText(document.getElementById('h').innerText);this.innerText='Готово!'">Копировать MD5</button>
