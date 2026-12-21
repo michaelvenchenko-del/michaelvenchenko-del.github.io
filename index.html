@@ -97,6 +97,13 @@
     .keys-list { list-style: none; margin-top: 10px; font-size: 0.9rem; color: #94a3b8; }
     .keys-list li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; }
     .keys-list li:last-child { border-bottom: none; }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { background: #111827; color: #94a3b8; border: 1px solid #1e293b; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+    .shot-box { background: #090d16; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; text-align: center; }
+    .shot-box img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .shot-cap { padding: 12px; font-size: 0.9rem; color: #94a3b8; background: #111827; border-top: 1px solid #1e293b; }
+    .cmd-box { background: #090d16; border: 1px solid #1e293b; padding: 12px 16px; border-radius: 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: monospace; font-size: 0.85rem; color: #38bdf8; }
 </style>
 </head>
 <body>
@@ -182,6 +189,41 @@
           <li><span>Поставить программу</span><code>flatpak install flathub ...</code></li>
           <li><span>Контейнер для утилит</span><code>toolbox enter</code></li>
         </ul>
+      </div>
+    </div>
+    <h2 id="shots">Галерея окружений</h2>
+    <p class="desc">Переключайте вкладки, чтобы посмотреть внешний вид каждого рабочего стола.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setShot(0, this)">GNOME</button>
+      <button class="tab-btn" onclick="setShot(1, this)">KDE Plasma</button>
+      <button class="tab-btn" onclick="setShot(2, this)">Hyprland</button>
+      <button class="tab-btn" onclick="setShot(3, this)">Niri + DMS</button>
+    </div>
+    <div class="shot-box">
+      <img id="shot-img" src="screenshots/gnome.png" alt="Скриншот окружения" onerror="this.src='https://placehold.co'">
+      <div id="shot-cap" class="shot-cap">GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks</div>
+    </div>
+
+    <h2 id="post">Пост-установка (при наличии сети)</h2>
+    <p class="desc">Если подключили интернет, выполните одну команду в терминале для быстрой установки игр и софта (Steam, Discord, OBS, кодеки):</p>
+    <div class="card">
+      <h3>⚡ Скрипт быстрой донастройки</h3>
+      <div class="cmd-box">
+        <span id="post-cmd">curl -fsSL https://github.io | bash</span>
+        <button onclick="copy('post-cmd', this)">Копировать</button>
+      </div>
+    </div>
+
+    <h2 id="changelog">История изменений и обратная связь</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📋 Релиз 20.12.26 LTS</h3>
+        <p style="margin-top:8px;">• Выпущены две редакции: Ubuntu 26.04 LTS и Fedora Silverblue.<br>• Вшиты 4 окружения (GNOME, KDE, Hyprland, Niri + DMS).<br>• Интегрированы открытые модули NVIDIA 620-open и микрокод AMD.<br>• Вырезаны Firefox Snap и LibreOffice, добавлен нативный Chromium.</p>
+      </div>
+      <div class="card">
+        <h3>💬 Сообщить о баге или предложить идею</h3>
+        <p style="margin-top:8px; margin-bottom:14px;">Нашли проблему на своём железе или хотите предложить пакеты для следующего релиза? Напишите в GitHub Issues.</p>
+        <a href="https://github.com" target="_blank" class="btn btn-sec" style="margin:0;">Открыть GitHub Issues</a>
       </div>
     </div>
 
