@@ -482,41 +482,6 @@
     if (curLang === 'en') applyLang('en');
   </script>
   <script>
-      const cmds = {
-      help: "Доступные команды:\n  fastfetch   — информация о системе и железе\n  uname -a    — версия ядра Linux\n  gpu         — статус драйверов NVIDIA 620-open и Mesa\n  de          — список установленных окружений\n  clear       — очистить экран терминала",
-      fastfetch: "   /\\         user@frozenos-next\n  /  \\        ------------------\n / /\\ \\       OS: frozenOS NEXT 20.12.26 LTS (Ubuntu / Silverblue)\n/ /  \\ \\      Kernel: 7.0.0-48-generic x86_64\n\\ \\  / /      DE/WM: GNOME | KDE Plasma | Hyprland | Niri + DMS\n \\ \\/ /       GPU: NVIDIA Open Kernel Modules 620-open / AMD Mesa\n  \\  /        Browser: Chromium (Native .deb, No Snap)\n   \\/         Packages: btop, fastfetch, gparted, timeshift, flatpak",
-      "uname -a": "Linux frozenos-next 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux",
-      gpu: "[OK] nvidia-drm.modeset=1 nvidia-drm.fbdev=1\n[OK] NVIDIA Open GPU Kernel Modules (620.73.04) active\n[OK] AMD Microcode & Mesa Vulkan drivers ready",
-      de: "Доступные сессии в GDM/SDDM:\n  * gnome-wayland.desktop\n  * plasma.desktop\n  * hyprland.desktop\n  * niri.desktop (DankMaterialShell)"
-    };
-
-    function execCmd(raw) {
-      const out = document.getElementById('term-out');
-      const inputRow = document.querySelector('.term-input-row');
-      const c = raw.trim().toLowerCase();
-      if (!c) return;
-
-      if (c === 'clear') {
-        out.querySelectorAll('.term-line').forEach(el => el.remove());
-        document.getElementById('term-in').value = '';
-        return;
-      }
-
-      const echo = document.createElement('div');
-      echo.className = 'term-line';
-      echo.innerHTML = `<span class="prompt">user@frozenos:~$</span> ${raw}`;
-      out.insertBefore(echo, inputRow);
-
-      const res = document.createElement('div');
-      res.className = 'term-line';
-      res.style.color = cmds[c] ? '#94a3b8' : '#f87171';
-      res.innerText = cmds[c] || `zsh: command not found: ${raw}. Введите 'help' для списка команд.`;
-      out.insertBefore(res, inputRow);
-
-      document.getElementById('term-in').value = '';
-      out.scrollTop = out.scrollHeight;
-    }
-
     function runTerm(e) {
       if (e.key === 'Enter') execCmd(e.target.value);
     }
