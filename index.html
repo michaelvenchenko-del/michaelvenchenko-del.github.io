@@ -143,5 +143,12 @@
       setTimeout(() => btn.innerText = "Копировать", 2000);
     }
   </script>
+    <script>
+    const els = document.querySelectorAll('.card, .dl-card, table, .hero');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+    els.forEach(el => { el.classList.add('fade'); io.observe(el); });
+    </script>
 </body>
 </html>
