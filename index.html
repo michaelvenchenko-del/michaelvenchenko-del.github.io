@@ -70,6 +70,19 @@
       background: rgba(17, 24, 39, 0.72);
       backdrop-filter: blur(12px);
     }
+        .card, .dl-card, table {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: none;
+    }
+    .fade {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 </style>
 </head>
 <body>
