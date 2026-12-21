@@ -115,9 +115,34 @@
     .quiz-opts { display: flex; gap: 10px; flex-wrap: wrap; }
     .q-btn { background: #090d16; color: #cbd5e1; border: 1px solid #334155; padding: 9px 16px; border-radius: 9px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
     .q-btn:hover { border-color: #38bdf8; color: #fff; }
-    .q-btn.sel { background: #0284c7; color: #fff; border-color: #38bdf8; }
-    .quiz-res { margin-top: 22px; padding: 18px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); display: none; }
-    .quiz-res h4 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 6px; }
+        @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .q-btn {
+      background: #090d16; color: #cbd5e1; border: 1px solid #334155;
+      padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .q-btn:hover { transform: translateY(-2px); border-color: #38bdf8; color: #fff; }
+    .q-btn:active { transform: scale(0.95); }
+    .q-btn.sel {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff; border-color: #7dd3fc; font-weight: 600;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.55);
+    }
+    .quiz-res {
+      margin-top: 22px; padding: 20px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.14), rgba(37, 99, 235, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.25);
+      display: none;
+    }
+    .quiz-res.anim {
+      display: block;
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 </style>
 </head>
 <body>
@@ -313,24 +338,7 @@
     }
   </script>
     <script>
-    const els = document.querySelectorAll('.card, .dl-card, table, .hero');
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
-    }, { threshold: 0.1 });
-    els.forEach(el => { el.classList.add('fade'); io.observe(el); });
-          const shots = [
-      { img: "screenshots/gnome.png", cap: "GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks" },
-      { img: "screenshots/kde.png", cap: "KDE Plasma — классический интерфейс с Dolphin, Konsole и гибкой настройкой" },
-      { img: "screenshots/hyprland.png", cap: "Hyprland — динамический тайлинг с анимациями, fastfetch и btop" },
-      { img: "screenshots/niri.png", cap: "Niri + DankMaterialShell — скроллируемый тайлинг и современная панель" }
-    ];
-    function setShot(idx, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('shot-img').src = shots[idx].img;
-      document.getElementById('shot-cap').innerText = shots[idx].cap;
-    }
-          const ans = {};
+        const ans = {};
     function pick(btn, q, val) {
       btn.parentElement.querySelectorAll('.q-btn').forEach(b => b.classList.remove('sel'));
       btn.classList.add('sel');
@@ -344,7 +352,10 @@
         document.getElementById('res-title').innerText = `✨ Ваш идеальный выбор: ${ed}`;
         document.getElementById('res-desc').innerText = `Рекомендуемое окружение на экране входа: ${de}. ` +
           (ans.gpu === 'nvidia' ? 'В Ubuntu-редакции уже вшиты открытые модули NVIDIA 620-open и настроен Wayland.' : 'Система готова к работе сразу после записи на флешку.');
-        document.getElementById('quiz-res').style.display = 'block';
+        const res = document.getElementById('quiz-res');
+        res.classList.remove('anim');
+        void res.offsetWidth;
+        res.classList.add('anim');
       }
     }
     </script>
