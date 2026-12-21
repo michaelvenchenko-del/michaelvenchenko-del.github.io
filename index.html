@@ -150,10 +150,12 @@
     <div class="wrap nav">
       <div class="logo">❄️ frozenOS <span>NEXT</span></div>
       <div class="links">
+              <div class="links">
         <a href="#de">Окружения</a>
         <a href="#soft">Состав</a>
         <a href="#specs">Характеристики</a>
         <a href="#dl">Скачать</a>
+        <button id="lang-btn" onclick="toggleLang()" style="margin-left: 16px; padding: 4px 10px; font-weight: 700; color: #38bdf8; border-color: #38bdf8;">EN</button>
       </div>
     </div>
   </header>
@@ -385,6 +387,64 @@
     } else {
       scrollEls.forEach(reveal);
     }
+  </script>
+    <script>
+    const dictEN = {
+      "Окружения": "Environments",
+      "Состав": "Features",
+      "Характеристики": "Specs",
+      "Скачать": "Download",
+      "Релиз 20.12.26 LTS • Редакции Ubuntu и Fedora Silverblue": "Release 20.12.26 LTS • Ubuntu & Fedora Silverblue Editions",
+      "Готовность к работе офлайн.": "Ready to work offline.",
+      "⬇️ Выбрать и скачать ISO": "⬇️ Choose & Download ISO",
+      "Сравнить редакции": "Compare Editions",
+      "Выбор окружения на экране входа": "Choose your environment at login",
+      "Что вшито в сборку": "What's inside the build",
+      "Характеристики редакций": "Edition Specifications",
+      "Как записать и запустить": "How to flash & boot",
+      "Шпаргалка по управлению": "Quick Controls & Cheatsheet",
+      "Галерея окружений": "Environment Gallery",
+      "Пост-установка (при наличии сети)": "Post-Install (when online)",
+      "История изменений и обратная связь": "Changelog & Feedback",
+      "Подбор редакции за 10 секунд": "Find your edition in 10 seconds",
+      "Скачать frozenOS NEXT": "Download frozenOS NEXT",
+      "⬇️ Скачать Ubuntu Edition": "⬇️ Download Ubuntu Edition",
+      "⬇️ Скачать Silverblue Edition": "⬇️ Download Silverblue Edition",
+      "Копировать": "Copy"
+    };
+
+    let curLang = localStorage.getItem('lang') || 'ru';
+
+    function applyLang(lang) {
+      const btn = document.getElementById('lang-btn');
+      if (btn) btn.innerText = lang === 'ru' ? 'EN' : 'RU';
+      document.documentElement.lang = lang;
+
+      if (lang === 'en') {
+        document.querySelectorAll('a, button, h2, .badge, h1 span').forEach(el => {
+          const txt = el.innerText.trim();
+          if (!el.dataset.ru) el.dataset.ru = txt;
+          if (dictEN[txt]) el.innerText = dictEN[txt];
+        });
+        const sub = document.querySelector('.sub');
+        if (sub) {
+          if (!sub.dataset.ru) sub.dataset.ru = sub.innerText;
+          sub.innerText = "Custom Linux distribution in two editions — classic Ubuntu 26.04 LTS and atomic Fedora Silverblue. NVIDIA/AMD drivers and essential tools out of the box.";
+        }
+      } else {
+        document.querySelectorAll('[data-ru]').forEach(el => {
+          el.innerText = el.dataset.ru;
+        });
+      }
+      localStorage.setItem('lang', lang);
+    }
+
+    function toggleLang() {
+      curLang = curLang === 'ru' ? 'en' : 'ru';
+      applyLang(curLang);
+    }
+
+    if (curLang === 'en') applyLang('en');
   </script>
 </body>
 </html>
