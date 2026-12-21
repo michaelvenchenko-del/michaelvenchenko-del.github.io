@@ -143,6 +143,19 @@
       display: block;
       animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+        .term-win { background: #060911; border: 1px solid #334155; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); font-family: "JetBrains Mono", "Fira Code", monospace; margin-bottom: 24px; }
+    .term-bar { background: #111827; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #1e293b; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ef4444; } .dot.y { background: #eab308; } .dot.g { background: #22c55e; }
+    .term-title { margin-left: 8px; font-size: 0.82rem; color: #94a3b8; }
+    .term-body { padding: 18px; height: 270px; overflow-y: auto; font-size: 0.88rem; line-height: 1.55; color: #e2e8f0; cursor: text; }
+    .term-line { margin-bottom: 6px; white-space: pre-wrap; }
+    .term-input-row { display: flex; align-items: center; gap: 8px; }
+    .prompt { color: #38bdf8; font-weight: 700; white-space: nowrap; }
+    #term-in { background: transparent; border: none; color: #f8fafc; font-family: inherit; font-size: 0.88rem; width: 100%; outline: none; caret-color: #38bdf8; }
+    .term-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 16px; background: #0b101d; border-top: 1px solid #1e293b; }
+    .chip { background: #1e293b; color: #7dd3fc; border: 1px solid #334155; border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-family: monospace; }
+    .chip:hover { background: #38bdf8; color: #090d16; }
 </style>
 </head>
 <body>
@@ -155,6 +168,28 @@
         <a href="#soft">Состав</a>
         <a href="#specs">Характеристики</a>
         <a href="#dl">Скачать</a>
+            <h2 id="term">Попробуйте систему в живом терминале</h2>
+    <p class="desc">Нажмите на быструю команду ниже или введите свою (<code>help</code>, <code>fastfetch</code>, <code>uname -a</code>, <code>gpu</code>, <code>clear</code>):</p>
+    <div class="term-win">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">user@frozenos-next: ~ (zsh)</span>
+      </div>
+      <div id="term-out" class="term-body" onclick="document.getElementById('term-in').focus()">
+        <div class="term-line" style="color: #7dd3fc;">Добро пожаловать в интерактивную консоль frozenOS NEXT 20.12.26 LTS! Введите 'help' или кликните по команде снизу.</div>
+        <div class="term-input-row">
+          <span class="prompt">user@frozenos:~$</span>
+          <input id="term-in" type="text" autocomplete="off" spellcheck="false" onkeydown="runTerm(event)">
+        </div>
+      </div>
+      <div class="term-chips">
+        <button class="chip" onclick="execCmd('fastfetch')">fastfetch</button>
+        <button class="chip" onclick="execCmd('uname -a')">uname -a</button>
+        <button class="chip" onclick="execCmd('gpu')">nvidia-smi / vulkan</button>
+        <button class="chip" onclick="execCmd('de')">session-list</button>
+        <button class="chip" onclick="execCmd('clear')">clear</button>
+      </div>
+    </div>
         <button id="lang-btn" onclick="toggleLang()" style="margin-left: 16px; padding: 4px 10px; font-weight: 700; color: #38bdf8; border-color: #38bdf8;">EN</button>
       </div>
     </div>
@@ -446,5 +481,43 @@
 
     if (curLang === 'en') applyLang('en');
   </script>
+      const cmds = {
+      help: "Доступные команды:\n  fastfetch   — информация о системе и железе\n  uname -a    — версия ядра Linux\n  gpu         — статус драйверов NVIDIA 620-open и Mesa\n  de          — список установленных окружений\n  clear       — очистить экран терминала",
+      fastfetch: "   /\\         user@frozenos-next\n  /  \\        ------------------\n / /\\ \\       OS: frozenOS NEXT 20.12.26 LTS (Ubuntu / Silverblue)\n/ /  \\ \\      Kernel: 7.0.0-48-generic x86_64\n\\ \\  / /      DE/WM: GNOME | KDE Plasma | Hyprland | Niri + DMS\n \\ \\/ /       GPU: NVIDIA Open Kernel Modules 620-open / AMD Mesa\n  \\  /        Browser: Chromium (Native .deb, No Snap)\n   \\/         Packages: btop, fastfetch, gparted, timeshift, flatpak",
+      "uname -a": "Linux frozenos-next 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux",
+      gpu: "[OK] nvidia-drm.modeset=1 nvidia-drm.fbdev=1\n[OK] NVIDIA Open GPU Kernel Modules (620.73.04) active\n[OK] AMD Microcode & Mesa Vulkan drivers ready",
+      de: "Доступные сессии в GDM/SDDM:\n  * gnome-wayland.desktop\n  * plasma.desktop\n  * hyprland.desktop\n  * niri.desktop (DankMaterialShell)"
+    };
+
+    function execCmd(raw) {
+      const out = document.getElementById('term-out');
+      const inputRow = document.querySelector('.term-input-row');
+      const c = raw.trim().toLowerCase();
+      if (!c) return;
+
+      if (c === 'clear') {
+        out.querySelectorAll('.term-line').forEach(el => el.remove());
+        document.getElementById('term-in').value = '';
+        return;
+      }
+
+      const echo = document.createElement('div');
+      echo.className = 'term-line';
+      echo.innerHTML = `<span class="prompt">user@frozenos:~$</span> ${raw}`;
+      out.insertBefore(echo, inputRow);
+
+      const res = document.createElement('div');
+      res.className = 'term-line';
+      res.style.color = cmds[c] ? '#94a3b8' : '#f87171';
+      res.innerText = cmds[c] || `zsh: command not found: ${raw}. Введите 'help' для списка команд.`;
+      out.insertBefore(res, inputRow);
+
+      document.getElementById('term-in').value = '';
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function runTerm(e) {
+      if (e.key === 'Enter') execCmd(e.target.value);
+    }
 </body>
 </html>
