@@ -52,7 +52,16 @@
     button:hover { background: #334155; }
     footer { border-top: 1px solid #1e293b; text-align: center; padding: 26px 0; color: #64748b; font-size: 0.9rem; margin-top: 48px; }
     @media (max-width: 600px) { .links { display: none; } }
-  </style>
+      @keyframes glow { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.06); } }
+    @keyframes shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    body::before { content: ""; position: fixed; top: -120px; left: 50%; width: 620px; height: 320px; margin-left: -310px; background: radial-gradient(circle, rgba(56,189,248,0.22), transparent 70%); pointer-events: none; z-index: -1; animation: glow 7s ease-in-out infinite; }
+    h1 span { background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; color: transparent; animation: shift 5s linear infinite; }
+    .card, .dl-card, .btn { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    .card:hover, .dl-card:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 12px 28px -10px rgba(56,189,248,0.28); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(56,189,248,0.45); }
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+</style>
 </head>
 <body>
   <header>
