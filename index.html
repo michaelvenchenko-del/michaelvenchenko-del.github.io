@@ -285,7 +285,7 @@
         <a href="https://github.com/michaelvenchenko-del/michaelvenchenko-del.github.io/issues" target="_blank" class="btn btn-sec" style="margin:0;">Открыть GitHub Issues</a>
       </div>
     </div>
-        <h2 id="term">Попробуйте систему в живом терминале</h2>
+            <h2 id="term">Попробуйте систему в живом терминале</h2>
     <p class="desc">Нажмите на быструю команду ниже или введите свою (<code>help</code>, <code>fastfetch</code>, <code>uname -a</code>, <code>gpu</code>, <code>clear</code>):</p>
     <div class="term-win">
       <div class="term-bar">
@@ -296,16 +296,17 @@
         <div class="term-line" style="color: #7dd3fc;">Добро пожаловать в интерактивную консоль frozenOS NEXT 20.12.26 LTS! Введите 'help' или кликните по команде снизу.</div>
         <div class="term-input-row">
           <span class="prompt">user@frozenos:~$</span>
-          <input id="term-in" type="text" autocomplete="off" spellcheck="false" onkeydown="runTerm(event)">
+          <input id="term-in" type="text" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') execCmd(this.value)">
         </div>
       </div>
       <div class="term-chips">
-        <button class="chip" onclick="execCmd('fastfetch')">fastfetch</button>
-        <button class="chip" onclick="execCmd('uname -a')">uname -a</button>
-        <button class="chip" onclick="execCmd('gpu')">nvidia-smi / vulkan</button>
-        <button class="chip" onclick="execCmd('de')">session-list</button>
-        <button class="chip" onclick="execCmd('clear')">clear</button>
+        <button type="button" class="chip" onclick="execCmd('fastfetch')">fastfetch</button>
+        <button type="button" class="chip" onclick="execCmd('uname -a')">uname -a</button>
+        <button type="button" class="chip" onclick="execCmd('gpu')">nvidia-smi / vulkan</button>
+        <button type="button" class="chip" onclick="execCmd('de')">session-list</button>
+        <button type="button" class="chip" onclick="execCmd('clear')">clear</button>
       </div>
+    </div>
     </div>
         <h2 id="quiz">Подбор редакции за 10 секунд</h2>
     <p class="desc">Ответьте на 3 вопроса, и система подскажет идеальную версию frozenOS NEXT и рабочее окружение.</p>
