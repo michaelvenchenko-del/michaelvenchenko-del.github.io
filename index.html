@@ -109,6 +109,15 @@
     .lightbox { position: fixed; inset: 0; background: rgba(2, 3, 8, 0.92); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; cursor: zoom-out; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); }
+        .quiz-box { background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; }
+    .quiz-q { font-weight: 700; font-size: 1.05rem; margin: 16px 0 10px; color: #f8fafc; }
+    .quiz-q:first-child { margin-top: 0; }
+    .quiz-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .q-btn { background: #090d16; color: #cbd5e1; border: 1px solid #334155; padding: 9px 16px; border-radius: 9px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+    .q-btn:hover { border-color: #38bdf8; color: #fff; }
+    .q-btn.sel { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .quiz-res { margin-top: 22px; padding: 18px; border-radius: 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); display: none; }
+    .quiz-res h4 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -234,6 +243,34 @@
         <a href="https://github.com/michaelvenchenko-del/michaelvenchenko-del.github.io/issues" target="_blank" class="btn btn-sec" style="margin:0;">Открыть GitHub Issues</a>
       </div>
     </div>
+        <h2 id="quiz">Подбор редакции за 10 секунд</h2>
+    <p class="desc">Ответьте на 3 вопроса, и система подскажет идеальную версию frozenOS NEXT и рабочее окружение.</p>
+    <div class="quiz-box">
+      <div class="quiz-q">1. Какая видеокарта стоит в вашем ПК или ноутбуке?</div>
+      <div class="quiz-opts" data-q="gpu">
+        <button class="q-btn" onclick="pick(this, 'gpu', 'nvidia')">NVIDIA (GTX 16xx / RTX)</button>
+        <button class="q-btn" onclick="pick(this, 'gpu', 'amd')">AMD Radeon / Intel</button>
+        <button class="q-btn" onclick="pick(this, 'gpu', 'vm')">Виртуальная машина (VMware)</button>
+      </div>
+
+      <div class="quiz-q">2. Как вы планируете использовать систему?</div>
+      <div class="quiz-opts" data-q="use">
+        <button class="q-btn" onclick="pick(this, 'use', 'stable')">Максимальная стабильность и привычный софт</button>
+        <button class="q-btn" onclick="pick(this, 'use', 'atomic')">Неубиваемая система с откатом обновлений</button>
+      </div>
+
+      <div class="quiz-q">3. Какой стиль интерфейса вам ближе?</div>
+      <div class="quiz-opts" data-q="ui">
+        <button class="q-btn" onclick="pick(this, 'ui', 'classic')">Классический рабочий стол с панелью и окнами</button>
+        <button class="q-btn" onclick="pick(this, 'ui', 'tiling')">Быстрый тайлинг с клавиатуры (без лишних кликов)</button>
+      </div>
+
+      <div id="quiz-res" class="quiz-res">
+        <h4 id="res-title"></h4>
+        <p id="res-desc" style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 12px;"></p>
+        <a href="#dl" class="btn" style="padding: 10px 20px; font-size: 0.9rem; margin: 0;">Перейти к скачиванию ⬇️</a>
+      </div>
+    </div>
 
     <h2 id="dl">Скачать frozenOS NEXT</h2>
     <p class="desc">Выберите подходящую редакцию. Перед записью на флешку рекомендуется сверить контрольную сумму MD5.</p>
@@ -292,6 +329,23 @@
       btn.classList.add('active');
       document.getElementById('shot-img').src = shots[idx].img;
       document.getElementById('shot-cap').innerText = shots[idx].cap;
+    }
+          const ans = {};
+    function pick(btn, q, val) {
+      btn.parentElement.querySelectorAll('.q-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      ans[q] = val;
+      if (ans.gpu && ans.use && ans.ui) {
+        const isUbuntu = ans.gpu === 'nvidia' || ans.use === 'stable';
+        const ed = isUbuntu ? 'Ubuntu 26.04 LTS Edition' : 'Fedora Silverblue Edition';
+        const de = ans.ui === 'tiling'
+          ? (ans.gpu === 'vm' ? 'Niri + DMS (не забудьте 3D-ускорение в ВМ)' : 'Hyprland или Niri + DMS')
+          : (ans.use === 'atomic' ? 'GNOME Wayland' : 'KDE Plasma или GNOME');
+        document.getElementById('res-title').innerText = `✨ Ваш идеальный выбор: ${ed}`;
+        document.getElementById('res-desc').innerText = `Рекомендуемое окружение на экране входа: ${de}. ` +
+          (ans.gpu === 'nvidia' ? 'В Ubuntu-редакции уже вшиты открытые модули NVIDIA 620-open и настроен Wayland.' : 'Система готова к работе сразу после записи на флешку.');
+        document.getElementById('quiz-res').style.display = 'block';
+      }
     }
     </script>
 </body>
