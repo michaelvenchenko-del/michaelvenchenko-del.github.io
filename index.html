@@ -52,23 +52,33 @@
     button:hover { background: #334155; }
     footer { border-top: 1px solid #1e293b; text-align: center; padding: 26px 0; color: #64748b; font-size: 0.9rem; margin-top: 48px; }
     @media (max-width: 600px) { .links { display: none; } }
-          @keyframes win11bg {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+             @keyframes floatOrbs {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(6%, -5%) scale(1.08); }
+      66% { transform: translate(-5%, 6%) scale(0.95); }
+      100% { transform: translate(0, 0) scale(1); }
     }
     body {
-      background: linear-gradient(-45deg, #050811, #0a1938, #102a63, #081229, #151b42);
-      background-size: 400% 400%;
-      animation: win11bg 14s ease infinite;
+      background: #020308;
+      animation: none;
+      position: relative;
     }
-    header {
-      background: rgba(5, 8, 17, 0.72);
-      backdrop-filter: blur(14px);
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(37, 99, 235, 0.34), transparent 42%),
+        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.26), transparent 40%),
+        radial-gradient(circle at 65% 78%, rgba(29, 78, 216, 0.30), transparent 45%),
+        radial-gradient(circle at 25% 75%, rgba(79, 70, 229, 0.22), transparent 42%);
+      filter: blur(45px);
+      animation: floatOrbs 16s ease-in-out infinite;
     }
     .card, .dl-card, table {
-      background: rgba(17, 24, 39, 0.72);
-      backdrop-filter: blur(12px);
+      background: rgba(13, 19, 33, 0.82);
     }
         .card, .dl-card, table {
       background: rgba(17, 24, 39, 0.78);
