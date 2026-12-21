@@ -93,6 +93,10 @@
       opacity: 1;
       transform: translateY(0) scale(1);
     }
+        kbd { background: #1e293b; border: 1px solid #334155; border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; font-family: monospace; font-size: 0.82rem; color: #f8fafc; }
+    .keys-list { list-style: none; margin-top: 10px; font-size: 0.9rem; color: #94a3b8; }
+    .keys-list li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+    .keys-list li:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
@@ -143,6 +147,43 @@
       <tr><td>Файловая система</td><td>ext4 / Btrfs + поддержка NTFS, exFAT</td><td>Btrfs по умолчанию (с поддержкой снапшотов)</td></tr>
       <tr><td>Системные требования</td><td>От 4–6 ГБ ОЗУ, от 25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan</td><td>От 4 ГБ ОЗУ, от 20–25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan</td></tr>
     </table>
+        <h2 id="guide">Как записать и запустить</h2>
+    <p class="desc">Краткая инструкция для установки на реальное железо или теста в виртуальной машине.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>💾 Запись на флешку (от 8 ГБ)</h3>
+        <p style="margin-bottom: 8px;"><strong>Ventoy (рекомендуется):</strong> установите Ventoy на флешку и просто скопируйте туда оба файла <code>.iso</code>.</p>
+        <p><strong>Rufus / BalenaEtcher:</strong> выберите образ и нажмите «Старт» (для Rufus при запросе выберите режим <em>ISO-образа</em> или <em>DD</em>).</p>
+      </div>
+      <div class="card">
+        <h3>🖥️ Запуск в VMware / VirtualBox</h3>
+        <p style="margin-bottom: 8px;">Выделите от <strong>4–6 ГБ ОЗУ</strong> и диск от <strong>25 ГБ</strong>.</p>
+        <p>Обязательно включите <strong>3D-ускорение графики</strong> (<em>Accelerate 3D graphics</em>) в настройках дисплея ВМ, иначе Wayland-сессии Hyprland и Niri не запустятся.</p>
+      </div>
+    </div>
+
+    <h2 id="keys">Шпаргалка по управлению</h2>
+    <p class="desc">Базовые сочетания клавиш и команды для быстрого старта после входа в систему.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>⌨️ Hyprland и Niri + DMS</h3>
+        <ul class="keys-list">
+          <li><span>Открыть терминал</span><span><kbd>Super</kbd> + <kbd>Enter</kbd> / <kbd>Q</kbd></span></li>
+          <li><span>Меню приложений / DMS</span><span><kbd>Super</kbd> + <kbd>D</kbd> / <kbd>Space</kbd></span></li>
+          <li><span>Закрыть активное окно</span><span><kbd>Super</kbd> + <kbd>C</kbd> / <kbd>Q</kbd></span></li>
+          <li><span>Переключить рабочее место</span><span><kbd>Super</kbd> + <kbd>1..9</kbd></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚛️ Команды Fedora Silverblue</h3>
+        <ul class="keys-list">
+          <li><span>Обновить систему</span><code>rpm-ostree upgrade</code></li>
+          <li><span>Откатить обновление</span><code>rpm-ostree rollback</code></li>
+          <li><span>Поставить программу</span><code>flatpak install flathub ...</code></li>
+          <li><span>Контейнер для утилит</span><code>toolbox enter</code></li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="dl">Скачать frozenOS NEXT</h2>
     <p class="desc">Выберите подходящую редакцию. Перед записью на флешку рекомендуется сверить контрольную сумму MD5.</p>
